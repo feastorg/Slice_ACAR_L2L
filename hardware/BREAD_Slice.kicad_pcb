@@ -14141,6 +14141,14 @@
 		(uuid "795e3bbe-4ecf-4d6c-889f-cd831571ab26")
 	)
 	(via
+		(at 140.6 70.8)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "7c31daea-39d5-49fe-ab48-4b57364a17b1")
+	)
+	(via
 		(at 136.925 166.92)
 		(size 0.8)
 		(drill 0.4)
