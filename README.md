@@ -32,9 +32,15 @@ On 6 mm the carrier with its EZO stands about 18.8 mm above the Slice,
 inside the 21.6 mm the slice case leaves above the board. On 11 mm it
 would stand about 23.8 mm and hit the case roof.
 
-The board keeps copper out of a 4 mm radius round each standoff hole, so
-a metal standoff or screw head touches no net: the carrier's isolated
-side never reaches the Slice ground through its screws.
+The carrier's four mounting holes are plated: the dimension drawing in
+Atlas's carrier datasheet (feastorg/ezo-vendor-sheets,
+accessories/electrically-isolated-ezo-carrier-board.pdf, p.2) shows a
+bare copper ring at each, and its schematic does not show them joined to
+any net. Either way the Slice keeps copper out of a 4 mm radius round
+each standoff hole, so a metal standoff, the #4-40 screw head (4.6 mm)
+or nut (4.75 mm) touches no net and cannot tie the carrier to the Slice
+ground. Atlas publishes the same datasheet at
+[files.atlas-scientific.com](https://files.atlas-scientific.com/electrically-isolated-ezo-carrier-board.pdf).
 
 ### Cable to the carrier
 
@@ -150,7 +156,8 @@ impedance) turns them on. Do not drive it high: a 5 V high would reach a
 - U2 (AP7361C-33E LDO) makes +3V3 from +5V: direct-mode carriers and the
   Qwiic jack.
 
-Per the Atlas carrier datasheet, a carrier with an EZO draws 53 to 82 mA
+Per the Atlas carrier datasheet (feastorg/ezo-vendor-sheets,
+accessories/electrically-isolated-ezo-carrier-board.pdf, p.3), a carrier with an EZO draws 53 to 82 mA
 at 5 V and 84 to 97 mA at 3.3 V, depending on the circuit.
 
 ## Provenance
