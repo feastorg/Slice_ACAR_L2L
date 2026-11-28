@@ -83,10 +83,18 @@ the notches stay clear of the corner towers.
 Each channel has a slide switch with two positions. The one switch sets
 both the carrier's supply and where its two data lines go.
 
-| Switch | Carrier supply | Carrier TX/SDA, RX/SCL go to | Who talks to the EZO |
+| Switch end (silk) | Carrier supply | Carrier TX/SDA, RX/SCL go to | Who talks to the EZO |
 | --- | --- | --- | --- |
-| A, direct | 3.3 V | the slot bus SDA and SCL | the host (Loaf controller), over I2C |
-| C, proxy | 5 V | the Nano's UART pins | the Nano, over UART |
+| 3V3 I2C (pins 1, 6): direct | 3.3 V | the slot bus SDA and SCL | the host (Loaf controller), over I2C |
+| 5V UART (pins 3, 4): proxy | 5 V | the Nano's UART pins | the Nano, over UART |
+
+Push the slider toward the label of the mode you want. Each end of the
+switch carries one throw of each pole (the board footprint puts pads 1 and
+6 at one end, 3 and 4 at the other), and per the C&K JS series datasheet
+the slider closes the common to the throws at the end it is pushed
+toward (circuit diagram, position B: 2-1 and 5-4 closed, actuator on the
+terminal-1 side). The datasheet numbers the pin opposite terminal 1 as 4;
+the KiCad footprint calls that pad 6. Only the pad ends matter here.
 
 The carrier pulls its data lines up to its own supply through 4.7 kOhm. A
 carrier on the slot bus therefore always runs at 3.3 V, so it never pulls
