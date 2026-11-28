@@ -78,10 +78,13 @@ N -1.27):
 
 | Channel | Notch A | Notch top N | Coax crosses the panel |
 | --- | --- | --- | --- |
-| CH1 | +13.9 to +19.4 | 7.8 | A +16.6 |
-| CH2 | -32.4 to -27.0 | 7.8 | A -29.7 |
+| CH1 | +13.5 to +19.8 | 7.8 | A +16.6 |
+| CH2 | -32.9 to -26.5 | 7.8 | A -29.7 |
 
 Each notch is open at the bottom, into the wire slot below the panel.
+Crossing the 2.0 mm panel at 40 degrees, the 2.8 mm coax spans A +13.98
+to +19.32 (CH1) and -32.37 to -27.04 (CH2); each notch adds 0.5 mm on
+either side, so it is about 6.3 mm wide.
 The SMA axis sits 0.41 mm above the carrier's top face (Atlas's STEP
 model): N -1.27 + 4.00 + 1.59 + 0.41 = N 4.73 on M3 x 4 mm, N 5.49 on
 #4-40 x 3/16 in. Straight on, the 2.8 mm coax tops out at N 6.13 or
