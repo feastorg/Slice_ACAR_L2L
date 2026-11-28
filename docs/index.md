@@ -1,10 +1,10 @@
 ---
-title: "Slice PHDO Documentation"
-description: "Overview and entry page for Slice PHDO project documentation."
+title: "Slice ACAR_L2L Documentation"
+description: "Overview and entry page for Slice ACAR_L2L project documentation."
 nav_exclude: true
 ---
 
-Welcome to the Slice PHDO project documentation.
+Welcome to the Slice ACAR_L2L project documentation.
 
 ## Board Renders
 
