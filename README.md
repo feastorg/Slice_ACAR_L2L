@@ -48,11 +48,10 @@ pins), so on 4 mm they stand 1.49 mm above the Slice. The Slice has no
 part under either carrier or probe plug; only three tented GND vias sit
 under the carriers.
 
-The carrier's four mounting holes are plated: the dimension drawing in
-Atlas's carrier datasheet (Atlas Scientific, Electrically Isolated EZO
-Carrier Board Gen 2, V 1.6, page 2) shows a
-bare copper ring at each, and its schematic does not show them joined to
-any net. Either way the Slice keeps copper out of a 4 mm radius round
+The dimension drawing in Atlas's carrier datasheet (Atlas Scientific,
+Electrically Isolated EZO Carrier Board Gen 2, V 1.6, page 2) shows an
+exposed metal ring at each hole, and its schematic does not show the
+holes. Either way the Slice keeps copper out of a 4 mm radius round
 each standoff hole, so a metal standoff, the #4-40 screw head (4.6 mm)
 or nut (4.75 mm) touches no net and cannot tie the carrier to the Slice
 ground. Atlas publishes the same datasheet at
