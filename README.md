@@ -6,21 +6,77 @@ carrier supports fits a channel: pH, ORP, dissolved oxygen, conductivity,
 RTD temperature and others. The carrier provides the galvanic isolation
 and the probe's SMA connector.
 
-The repository keeps its original name, Slice_PHDO, from the 2022 pH and
-dissolved-oxygen board it grew out of.
+The two-channel board is the L format (100 x 145 mm, 2 layers, Arduino
+Nano, the r2 Nano template's bus block). A one-channel S version is
+Slice_ACAR_S2L. Both grew out of the 2022 pH and dissolved-oxygen board,
+Slice_PHDO.
 
-Each carrier is screwed flat on its own standoffs (A2, A3: four holes,
-no pins) and connects through the 5-wire Dupont cable it ships with, to a
-5-pin male header on the Slice (J3, J4). The header pins follow the
-carrier's own header: VCC, OFF, GND, TX/SDA, RX/SCL.
+> **Status:** first revision (G3 r1). Not built or tested.
+
+## Mechanical
+
+### Carriers
+
+Each carrier is screwed flat on its own standoffs (A2, A3: four 3.2 mm
+holes on 24 x 34 mm, no pins). Both lie turned 40 degrees from the board
+edges, the SMA jack toward the front (far) edge and down, toward the
+Nano's USB end:
+
+| Channel | Carrier centre (x, y from the bus and top edges) | Header |
+| --- | --- | --- |
+| CH1 | 53.0, 37.0 mm | J3 |
+| CH2 | 49.0, 80.0 mm | J4 |
 
 Use 6 mm standoffs (#4-40 or M3), not the 11 mm ones in the Atlas kit.
 On 6 mm the carrier with its EZO stands about 18.8 mm above the Slice,
 inside the 21.6 mm the slice case leaves above the board. On 11 mm it
 would stand about 23.8 mm and hit the case roof.
 
-> **Status:** schematic only (first revision, G3 r1). The board has not
-> been laid out, built or tested.
+The board keeps copper out of a 4 mm radius round each standoff hole, so
+a metal standoff or screw head touches no net: the carrier's isolated
+side never reaches the Slice ground through its screws.
+
+### Cable to the carrier
+
+The carrier's own right-angle header is used as it comes. A 3-inch
+(76 mm) 5-wire female-to-female 26 AWG jumper runs straight back from it
+to J3 or J4, a vertical 1x05 male header on the carrier's axis, about
+19 mm behind the carrier's header edge. The pins are in the carrier's
+order: 1 VCC, 2 OFF, 3 GND, 4 TX/SDA, 5 RX/SCL, so no wire crosses. The
+cable is longer than the run: fold the slack flat on the board beside
+the housing, not up toward the case roof.
+
+### Probe plug and panel notches
+
+The SMA jack and the mated probe plug (about 21 mm, nut and boot) stay
+inside the case, behind the removable front panel. The probe's coax
+leaves the boot straight on, at the carrier's 40 degrees, and crosses the
+front panel through one notch per channel. In the slot frame (A along the
+panel, 0 at the bus row centre, + toward the top edge; N up, top copper at
+N -1.27):
+
+| Channel | Notch A | Notch top N | Coax crosses the panel |
+| --- | --- | --- | --- |
+| CH1 | +13.9 to +19.4 | 9.0 | A +16.6 |
+| CH2 | -32.4 to -27.0 | 9.0 | A -29.7 |
+
+Each notch is open at the bottom, into the wire slot below the panel.
+Outside the case CH1's coax crosses in front of CH2's exit; that is
+accepted.
+
+No L-format tray or front panel exists yet (bread-mechanical #17): the
+fit above is checked against the L row of the case design, not a printed
+case. The case tooling takes panel notches only from parts that reach
+past the board's far edge, so these two notches have to be entered by
+hand until it can take a cable exit.
+
+### Front zone
+
+What may sit near the front edge, how far a plug may reach and how a
+notch is sized are not yet written down for board designers
+(bread-infra#43). This board follows the case design's numbers: nothing
+on the board crosses the far edge, the plugs end behind the panel, and
+the notches stay clear of the corner towers.
 
 ## Modes
 
@@ -96,8 +152,8 @@ dissolved-oxygen carrier published on OSF:
 [osf.io/zbg98](https://osf.io/zbg98/). That board had two carrier sockets
 with I2C/UART jumpers and ran both carriers from 5 V. This revision keeps
 its socket order and Nano pins and adds the switched supply, the 3.3 V
-rail, local decoupling and the G2 S-format template (12 V buck, slot bus,
-mounting).
+rail, local decoupling and the r2 Nano template's bus block (12 V buck,
+slot bus, bus links, option-B Nano supply), here on the L format.
 
 ## Documentation
 
