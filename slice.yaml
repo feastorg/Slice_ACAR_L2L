@@ -1,12 +1,12 @@
 schema_version: "1.0"
 
 # ── Identity ──────────────────────────────────────────────────────────────────
-id: "slice-phdo"
-name: "pH and Dissolved Oxygen Atlas Sci Carrier"
+id: "slice-acar-l2l"
+name: "2-Channel Atlas EZO Carrier"
 status: "concept"
 category: "sensing"
 
-summary: "Carrier slice for Atlas Scientific pH and dissolved oxygen EZO modules."
+summary: "Carries two Atlas Scientific EZO circuits on isolated EZO carriers, read over the slot I2C bus or through the Nano's UART."
 description: null
 
 # ── Versioning ────────────────────────────────────────────────────────────────
@@ -36,7 +36,7 @@ hardware:
     layers: 2
     thickness: "1.6mm"
     copper_weight: "1oz"
-    dimensions: "70mm x 100mm"
+    dimensions: "100mm x 145mm"
   connectors:
     - ref: "J1"
       type: "slice-bus-10pin"
@@ -67,9 +67,9 @@ interfaces:
     address_configurable: false
   data:
     inputs:
-      - name: "PH_EZO"
+      - name: "CH1_EZO"
         type: "atlas-ezo-module"
-      - name: "DO_EZO"
+      - name: "CH2_EZO"
         type: "atlas-ezo-module"
     outputs: []
 
@@ -137,15 +137,18 @@ license:
 
 # ── Repository ────────────────────────────────────────────────────────────────
 repository:
-  url: "https://github.com/feastorg/Slice_PHDO"
+  url: "https://github.com/feastorg/Slice_ACAR_L2L"
 
 # ── Metadata ──────────────────────────────────────────────────────────────────
 metadata:
   created: "2026-05-19"
-  updated: "2026-05-19"
+  updated: "2026-11-28"
   tags:
     - "water-quality"
-    - "ph"
-    - "dissolved-oxygen"
     - "atlas-scientific"
+    - "ezo"
+    - "ph"
+    - "orp"
+    - "dissolved-oxygen"
+    - "conductivity"
     - "aquaponics"
