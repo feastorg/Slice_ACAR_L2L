@@ -27,10 +27,26 @@ Nano's USB end:
 | CH1 | 53.0, 37.0 mm | J3 |
 | CH2 | 49.0, 80.0 mm | J4 |
 
-Use 6 mm standoffs (#4-40 or M3), not the 11 mm ones in the Atlas kit.
-On 6 mm the carrier with its EZO stands about 18.8 mm above the Slice,
-inside the 21.6 mm the slice case leaves above the board. On 11 mm it
-would stand about 23.8 mm and hit the case roof.
+Use 4 mm standoffs, not the 11 mm ones in the Atlas kit. The requirement
+is a hex standoff about 4 mm long (4 to 4.8 mm) for a 3.2 mm hole:
+M3 x 4 mm, or #4-40 x 3/16 in (4.76 mm), the nearest common #4-40 length.
+
+Heights above the Slice's top copper: the carrier PCB is 1.59 mm and its
+EZO sockets top out 8.7 mm above the carrier's top face (Atlas's STEP
+model of the carrier); the EZO adds 5.0 mm above the socket (EZO-pH
+datasheet, V 6.2, page 6: 10.8 mm overall, of which 5.8 mm is pin). The
+slice case roof is 21.57 mm above the top copper.
+
+| Standoff | Carrier and EZO stack | Clearance to the roof |
+| --- | --- | --- |
+| M3 x 4 mm | 4.00 + 1.59 + 8.7 + 5.0 = 19.3 mm | 2.3 mm |
+| #4-40 x 3/16 in | 4.76 + 1.59 + 8.7 + 5.0 = 20.1 mm | 1.5 mm |
+| Atlas kit, 11 mm | 11.0 + 1.59 + 8.7 + 5.0 = 26.3 mm | hits the roof |
+
+Under the carrier, its lowest parts reach 2.51 mm below it (the RO-0505
+pins), so on 4 mm they stand 1.49 mm above the Slice. The Slice has no
+part under either carrier or probe plug; only three tented GND vias sit
+under the carriers.
 
 The carrier's four mounting holes are plated: the dimension drawing in
 Atlas's carrier datasheet (Atlas Scientific, Electrically Isolated EZO
@@ -63,10 +79,21 @@ N -1.27):
 
 | Channel | Notch A | Notch top N | Coax crosses the panel |
 | --- | --- | --- | --- |
-| CH1 | +13.9 to +19.4 | 9.0 | A +16.6 |
-| CH2 | -32.4 to -27.0 | 9.0 | A -29.7 |
+| CH1 | +13.9 to +19.4 | 7.8 | A +16.6 |
+| CH2 | -32.4 to -27.0 | 7.8 | A -29.7 |
 
 Each notch is open at the bottom, into the wire slot below the panel.
+The SMA axis sits 0.41 mm above the carrier's top face (Atlas's STEP
+model): N -1.27 + 4.00 + 1.59 + 0.41 = N 4.73 on M3 x 4 mm, N 5.49 on
+#4-40 x 3/16 in. Straight on, the 2.8 mm coax tops out at N 6.13 or
+6.89, above the slot's N 6.0 top, so it does not pass under the panel as
+laid. The notch top is the coax top plus 0.87 mm: N 7.0 on M3, N 7.8 on
+#4-40; the table gives 7.8 so either standoff fits. Bent down in an R15
+S-curve to N 4.3, the coax would pass under the slot top in 5.1 mm (M3)
+or 8.4 mm (#4-40) of run, inside the 9.9 mm (CH1) and 15.1 mm (CH2) of
+free coax before the panel; the notch keeps the coax straight instead of
+pressed against the slot edge.
+
 Outside the case CH1's coax crosses in front of CH2's exit; that is
 accepted.
 
