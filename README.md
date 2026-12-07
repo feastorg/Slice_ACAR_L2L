@@ -158,7 +158,7 @@ host's own. Keep to at most two direct-mode carriers per bus.
 
 | Nano pin | Net | Use |
 | --- | --- | --- |
-| D2 | E_STOP | slot bus |
+| D2 | E_STOP | slot bus pin 6, through R3 (1k) |
 | D3 | INT | slot bus |
 | D4 | SYNC | slot bus |
 | A4 / A5 | I2C_DAT / I2C_CLK | slot bus I2C |
@@ -168,10 +168,15 @@ host's own. Keep to at most two direct-mode carriers per bus.
 | D8 | CH1_RX | channel 1 carrier TX to Nano RX (proxy) |
 | D9 | CH2_TX | Nano TX to channel 2 carrier RX (proxy) |
 | D10 | CH2_RX | channel 2 carrier TX to Nano RX (proxy) |
-| D12 | LED | WS2812 status LED |
+| D12 | LED | WS2812B-4020 status LED (side-emitting, through the -A wall) |
 
 D5 to D10 keep the 2022 board's pin choices. The status LED, on D5 in the
 Slice template, moves to D12.
+
+E-stop: R4 (100k) pulls D2's side of R3 to GND, so an open, unplugged or
+unseated line reads LOW, which is stop. There is no pull-up in hardware, and
+firmware must not enable the Nano's internal pull-up on D2 (bread-infra
+`spec/slice/firmware.md`, "E-stop Polarity").
 
 OFF has no pull-up on this board; the carrier pulls it up itself. Drive it
 open-drain: output LOW turns the carrier and its EZO off, input (high
