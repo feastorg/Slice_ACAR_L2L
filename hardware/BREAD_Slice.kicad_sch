@@ -11314,6 +11314,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-07100KL"
+			(at 104.14 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "fa372883-b2bd-490e-a062-779ed05db99e")
 		)

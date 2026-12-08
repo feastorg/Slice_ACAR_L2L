@@ -11156,6 +11156,19 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "RC0805FR-07100KL"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1b2c6c29-bef3-4b29-a0b2-c019eceb052a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/d6013f94-51a7-4f9f-a148-a8753ee04dd6")
 		(sheetname "/")
 		(sheetfile "BREAD_Slice.kicad_sch")
