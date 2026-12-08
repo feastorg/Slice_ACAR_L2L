@@ -8,8 +8,8 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "BREAD Slice / 2-Channel Atlas EZO Carrier / SLC_ACAR_L2L")
-		(date "2026-11")
+		(title "SLC_ACAR_L2L G3 r1")
+		(date "2026-12")
 		(rev "G3 r1")
 	)
 	(layers
@@ -11151,6 +11151,19 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC0805FR-07100KL"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1b2c6c29-bef3-4b29-a0b2-c019eceb052a")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify mirror)

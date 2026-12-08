@@ -5,8 +5,8 @@
 	(uuid "66043bca-a260-4915-9fce-8a51d324c687")
 	(paper "A4")
 	(title_block
-		(title "BREAD Slice / 2-Channel Atlas EZO Carrier / SLC_ACAR_L2L")
-		(date "2026-11")
+		(title "SLC_ACAR_L2L G3 r1")
+		(date "2026-12")
 		(rev "G3 r1")
 	)
 	(lib_symbols
@@ -11304,6 +11304,17 @@
 			)
 		)
 		(property "Description" "Pulls the bus e-stop line down: an open line reads LOW (stop)"
+			(at 104.14 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-07100KL"
 			(at 104.14 185.42 0)
 			(hide yes)
 			(show_name no)
