@@ -13,7 +13,7 @@ block. A one-channel S version is Slice_ACAR_S2L. Both grew out of the
 **Board:** L, 100 × 145 mm · **MCU:** Arduino Nano, socketed ·
 **Generation:** G3 · details in [`slice.yaml`](slice.yaml)
 
-**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_ACAR_L2L/)
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/hardware/Slice_ACAR_L2L/)
 
 ## Connections
 
