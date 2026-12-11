@@ -181,34 +181,36 @@ front panel through one notch per channel. In the slot frame (A along the
 panel, 0 at the bus row centre, + toward the top edge; N up, top copper at
 N -1.27):
 
-| Channel | Notch A | Notch top N | Coax crosses the panel |
-| --- | --- | --- | --- |
-| CH1 | +13.5 to +19.8 | 7.8 | A +16.6 |
-| CH2 | -32.9 to -26.5 | 7.8 | A -29.7 |
+| Channel | Marker | Notch A | Notch top N | Coax crosses the panel |
+| --- | --- | --- | --- | --- |
+| CH1 | CE1 | +13.43 to +19.83 | 7.43 | A +16.6 |
+| CH2 | CE2 | -32.93 to -26.53 | 7.43 | A -29.7 |
 
 Each notch is open at the bottom, into the wire slot below the panel.
-Crossing the 2.0 mm panel at 40 degrees, the 2.8 mm coax spans A +13.98
-to +19.32 (CH1) and -32.37 to -27.04 (CH2); each notch adds 0.5 mm on
-either side, so it is about 6.3 mm wide.
-The SMA axis sits 0.41 mm above the carrier's top face (Atlas's STEP
-model): N -1.27 + 4.00 + 1.59 + 0.41 = N 4.73 on M3 x 4 mm, N 5.49 on
-#4-40 x 3/16 in. Straight on, the 2.8 mm coax tops out at N 6.13 or
-6.89, above the slot's N 6.0 top, so it does not pass under the panel as
-laid. The notch top is the coax top plus 0.87 mm: N 7.0 on M3, N 7.8 on
-#4-40; the table gives 7.8 so either standoff fits. Bent down in an R15
-S-curve to N 4.3, the coax would pass under the slot top in 5.1 mm (M3)
-or 8.4 mm (#4-40) of run, inside the 9.9 mm (CH1) and 15.1 mm (CH2) of
+CE1 and CE2 (`KMLib_Mechanical:Cable_Exit_W5.4mm`, no pads, not in the
+BOM or the position files) mark where each coax crosses the panel face.
+`slice.yaml` excepts them from `zones.front_edge` and declares the coax
+top, 8.2 mm above the top copper, in `hardware.heights`. The case
+library cuts each notch over its marker's courtyard, 0.5 mm wider on
+each side, from the slot up to 0.5 mm above the coax: N -1.27 + 8.2 +
+0.5 = N 7.43.
+
+Crossing the 2.0 mm panel face at 40 degrees, the 2.8 mm coax spans A
++13.98 to +19.32 (CH1) and -32.37 to -27.04 (CH2), 5.33 mm; the markers
+are 5.4 mm wide. The SMA axis sits 2.0 mm above the carrier's bottom
+face (Atlas's STEP model), so on the 4.78 mm standoffs it is 6.78 mm
+above the top copper (N 5.51), and the coax tops out at 8.18 mm (N 6.91),
+above the slot's N 6.0 top: as laid it does not pass under the panel.
+Bent down in an R15 S-curve to N 4.3, the coax would pass under the slot
+top in about 8.4 mm of run, inside the 9.9 mm (CH1) and 15.1 mm (CH2) of
 free coax before the panel; the notch keeps the coax straight instead of
 pressed against the slot edge.
 
 Outside the case CH1's coax crosses in front of CH2's exit; that is
 accepted.
 
-No L-format tray or front panel exists yet (bread-mechanical #17): the
-fit above is checked against the L row of the case design, not a printed
-case. The case tooling takes panel notches only from parts that reach
-past the board's far edge, so these two notches have to be entered by
-hand until it can take a cable exit.
+The fit above is checked against the case library's L case, not a
+printed one.
 
 ### Front zone
 

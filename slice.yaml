@@ -14,9 +14,18 @@ hardware:
     thickness: 1.6mm
   mounting:
     pattern: slice-L-v0
+  exceptions:
+  - item: zones.front_edge:CE1
+    reason: CE1 marks where the CH1 probe coax leaves through the front panel; the case notches the panel over it
+    issue: https://github.com/feastorg/bread-mechanical/issues/27
+  - item: zones.front_edge:CE2
+    reason: CE2 marks where the CH2 probe coax leaves through the front panel; the case notches the panel over it
+    issue: https://github.com/feastorg/bread-mechanical/issues/27
   heights:
     A2: 20.4
     A3: 20.4
+    CE1: 8.2
+    CE2: 8.2
   mcu:
     form_factor: nano
   core: v1

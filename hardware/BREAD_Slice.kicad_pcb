@@ -601,6 +601,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -613,6 +614,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3303,6 +3305,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3314,6 +3317,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4097,6 +4101,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4109,6 +4114,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8123,6 +8129,125 @@
 			)
 		)
 	)
+	(footprint "KMLib_Mechanical:Cable_Exit_W5.4mm"
+		(layer "F.Cu")
+		(uuid "7a472b12-8479-4500-840c-3339b6c68ea9")
+		(at 222.6 118.15)
+		(descr "Cable-exit marker: where a cable from a plug that stays inside the case leaves through the slice front panel. No pads, no 3D model, not in the BOM or the position files, not in the schematic. Place the origin on the board's front edge, at the middle of the cable's crossing, with the cable leaving toward +x. The courtyard is 5.4 mm, the width the cable takes along the edge as it crosses the panel face (0 to 2.3 mm past the edge). The board excepts zones.front_edge for it in slice.yaml and declares the cable's top above the board in hardware.heights; the case library cuts a panel notch over the courtyard, 0.5 mm wider on each side and 0.5 mm above that height")
+		(tags "cable exit panel notch marker slice case front edge")
+		(property "Reference" "CE1"
+			(at 1.15 -3.7 0)
+			(layer "F.Fab")
+			(uuid "ba66ee9b-72bb-4b93-8094-86a4d037c84d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Cable_Exit_W5.4mm"
+			(at 1.15 3.7 0)
+			(layer "F.Fab")
+			(uuid "9b118d7c-dbc2-425f-9f3e-713d25170cd9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "15606425-7d25-4e5f-ac01-648e52651a83")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Cable-exit marker for a slice front-panel notch"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "40df2211-3b0c-42f1-a86d-423161dce968")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start 0 -2.7)
+			(end 2.3 2.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "f04008ea-20e5-4fd7-98f9-aec20b64cba3")
+		)
+		(fp_line
+			(start -3 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "e785b091-3c46-4386-aea5-a9250fcff73b")
+		)
+		(fp_line
+			(start 2.3 0)
+			(end 1.5 -0.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "1664cba9-b3da-4764-aad5-0dc9defaff03")
+		)
+		(fp_line
+			(start 2.3 0)
+			(end 1.5 0.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "34fb2d13-080a-4912-b3e6-58edde6d79b7")
+		)
+		(fp_rect
+			(start 0 -2.7)
+			(end 2.3 2.7)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "3ec3b60f-6d75-4610-99bb-07c2463e3df1")
+		)
+		(fp_text user "${REFERENCE}"
+			(at -1.5 -1 0)
+			(layer "F.Fab")
+			(uuid "5b96ed96-69c3-4af0-8a1d-7aa79548ffba")
+			(effects
+				(font
+					(size 0.6 0.6)
+					(thickness 0.09)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "7be29117-04fc-4903-b4e7-810bda3af9c4")
@@ -11449,6 +11574,125 @@
 			)
 		)
 	)
+	(footprint "KMLib_Mechanical:Cable_Exit_W5.4mm"
+		(layer "F.Cu")
+		(uuid "e418fe3c-9101-4f71-88da-675f2075d45b")
+		(at 222.6 164.51)
+		(descr "Cable-exit marker: where a cable from a plug that stays inside the case leaves through the slice front panel. No pads, no 3D model, not in the BOM or the position files, not in the schematic. Place the origin on the board's front edge, at the middle of the cable's crossing, with the cable leaving toward +x. The courtyard is 5.4 mm, the width the cable takes along the edge as it crosses the panel face (0 to 2.3 mm past the edge). The board excepts zones.front_edge for it in slice.yaml and declares the cable's top above the board in hardware.heights; the case library cuts a panel notch over the courtyard, 0.5 mm wider on each side and 0.5 mm above that height")
+		(tags "cable exit panel notch marker slice case front edge")
+		(property "Reference" "CE2"
+			(at 1.15 -3.7 0)
+			(layer "F.Fab")
+			(uuid "5e6be0a8-9d49-43f5-9474-cdf3b52cc456")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Cable_Exit_W5.4mm"
+			(at 1.15 3.7 0)
+			(layer "F.Fab")
+			(uuid "9df6240c-4d51-4afb-9b63-280ee6c9bcc1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "37b843e9-14a1-4dc7-828d-1e85a9871eba")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Cable-exit marker for a slice front-panel notch"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1014c572-74d4-41bf-a0f8-fa7ef19828b5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start 0 -2.7)
+			(end 2.3 2.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "7d778b31-3632-4cd1-a491-383f4cb66c26")
+		)
+		(fp_line
+			(start -3 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "3154e372-10cd-41a3-82be-fe277057f8d0")
+		)
+		(fp_line
+			(start 2.3 0)
+			(end 1.5 -0.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "65323ca4-65f7-412a-b6e7-008e7a5aa012")
+		)
+		(fp_line
+			(start 2.3 0)
+			(end 1.5 0.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "93fdf125-50ed-4fe3-8d1b-1f151f9d1ead")
+		)
+		(fp_rect
+			(start 0 -2.7)
+			(end 2.3 2.7)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "0c023b7f-7825-44f3-b249-f735e53e387e")
+		)
+		(fp_text user "${REFERENCE}"
+			(at -1.5 -1 0)
+			(layer "F.Fab")
+			(uuid "c12acdb8-017b-4731-a725-e1029fe402d6")
+			(effects
+				(font
+					(size 0.6 0.6)
+					(thickness 0.09)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "e74b1586-813d-4f59-a6c6-088515a07645")
@@ -12051,6 +12295,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -12064,6 +12309,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -12932,6 +13178,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -12945,6 +13192,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -13163,6 +13411,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -13176,6 +13425,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -13394,6 +13644,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -13407,6 +13658,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -13625,6 +13877,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -13638,6 +13891,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
