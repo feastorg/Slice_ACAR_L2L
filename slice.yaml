@@ -14,6 +14,9 @@ hardware:
     thickness: 1.6mm
   mounting:
     pattern: slice-L-v0
+  heights:
+    A2: 20.4
+    A3: 20.4
   mcu:
     form_factor: nano
   core: v1
