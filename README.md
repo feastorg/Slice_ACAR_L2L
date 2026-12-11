@@ -129,24 +129,27 @@ Nano's USB end:
 | CH1 | 53.0, 37.0 mm | J3 |
 | CH2 | 49.0, 80.0 mm | J4 |
 
-Use 4 mm standoffs, not the 11 mm ones in the Atlas kit. The requirement
-is a hex standoff about 4 mm long (4 to 4.8 mm) for a 3.2 mm hole:
-M3 x 4 mm, or #4-40 x 3/16 in (4.76 mm), the nearest common #4-40 length.
+Use 3/16 in (4.78 mm) #4-40 female-female hex standoffs, 3/16 in across
+flats (RAF 2052-440-AL or equal), not the 11 mm ones in the Atlas kit,
+with a #4-40 x 5/32 in pan screw at each end.
 
-Heights above the Slice's top copper: the carrier PCB is 1.59 mm and its
-EZO sockets top out 8.7 mm above the carrier's top face (Atlas's STEP
-model of the carrier); the EZO adds 5.0 mm above the socket (EZO-pH
-datasheet, V 6.2, page 6: 10.8 mm overall, of which 5.8 mm is pin). The
+Heights above the Slice's top copper: the carrier PCB is 1.59 mm (Atlas's
+STEP model of the carrier). Its EZO sockets top out 7.0 mm above the
+carrier's top face by the carrier datasheet (Gen 2, V 1.6, page 2) and
+8.7 mm in Atlas's STEP model, which is of an older board. The EZO adds
+5.0 mm above the socket (EZO-pH datasheet, V 6.2, page 6: 10.8 mm
+overall, of which 5.8 mm is pin), or 5.29 mm in Atlas's EZO model. The
 slice case roof is 21.57 mm above the top copper.
 
-| Standoff | Carrier and EZO stack | Clearance to the roof |
+| Standoff | EZO top | Clearance to the roof |
 | --- | --- | --- |
-| M3 x 4 mm | 4.00 + 1.59 + 8.7 + 5.0 = 19.3 mm | 2.3 mm |
-| #4-40 x 3/16 in | 4.76 + 1.59 + 8.7 + 5.0 = 20.1 mm | 1.5 mm |
-| Atlas kit, 11 mm | 11.0 + 1.59 + 8.7 + 5.0 = 26.3 mm | hits the roof |
+| 3/16 in, datasheets | 4.78 + 1.59 + 7.0 + 5.0 = 18.4 mm | 3.2 mm |
+| 3/16 in, 3D models | 4.78 + 1.59 + 8.7 + 5.29 = 20.4 mm | 1.2 mm |
+| Atlas kit, 11 mm | 24.6 to 26.6 mm | hits the roof |
 
-Under the carrier, its lowest parts reach 2.51 mm below it (the RO-0505
-pins), so on 4 mm they stand 1.49 mm above the Slice. The Slice has no
+`slice.yaml` declares the 20.4 mm. Under the carrier, its lowest part in
+Atlas's STEP is the SMA body, 2.0 mm below it, 2.8 mm above the Slice on
+3/16 in. The Slice has no
 part under either carrier or probe plug; only three tented GND vias sit
 under the carriers.
 
