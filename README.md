@@ -145,7 +145,8 @@ requires of a G3 board.
 
 ### Carriers
 
-Order the SMA version of the carrier.
+Order the probe with an SMA plug. Atlas also sells the pH, conductivity and dissolved
+oxygen probes with BNC, which does not fit the carrier's jack.
 
 Each carrier is screwed flat on its own standoffs (A2, A3: four 3.2 mm
 holes on 24 x 34 mm, no pins). Both lie turned 40 degrees from the board
