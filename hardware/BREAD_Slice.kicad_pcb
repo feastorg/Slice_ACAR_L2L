@@ -11383,7 +11383,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10u 25V X5R"
+		(property "Value" "10u 50V X5R"
 			(at 0 -1.85 180)
 			(layer "B.Fab")
 			(uuid "38066050-c40a-425e-9ecf-e35d7e50e0dd")
@@ -13517,10 +13517,10 @@
 			)
 		)
 	)
-	(gr_text "QWIIC 3V3"
-		(at 128.4 53 0)
+	(gr_text "3V3 SUPPLY,\n5V BUS LINES"
+		(at 128.6 52.7 0)
 		(layer "F.SilkS")
-		(uuid "ca496aa5-65a9-4f05-b6bd-91aaaac0ec57")
+		(uuid "b319d545-9f51-5722-a6c5-0df18686ac50")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -13528,6 +13528,7 @@
 			)
 		)
 	)
+
 	(gr_text "3V3 I2C"
 		(at 129.65 81.7 0)
 		(layer "F.SilkS")
