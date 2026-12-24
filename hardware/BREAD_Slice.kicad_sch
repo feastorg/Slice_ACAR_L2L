@@ -9396,7 +9396,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u 25V X5R"
+		(property "Value" "10u 50V X5R"
 			(at 25.4 67.3037 0)
 			(show_name no)
 			(do_not_autoplace no)

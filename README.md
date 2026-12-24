@@ -20,8 +20,12 @@ block. A one-channel S version is Slice_ACAR_S2L. Both grew out of the
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
 | J3 | `CH1` | Carrier 1 cable: pin 1 VCC (3.3 V or 5 V, set by SW1), 2 OFF, 3 GND, 4 TX/SDA, 5 RX/SCL |
-| J1 | `QWIIC 3V3` | Qwiic jack (JST SH, 4 pin): pin 1 GND, 2 +3V3, 3 SDA, 4 SCL, on the slot bus I2C |
+| J1 | `3V3 SUPPLY, 5V BUS LINES` | 3.3 V supply, untranslated bus lines (JST SH, 4 pin): pin 1 GND, 2 +3V3, 3 SDA, 4 SCL, on the slot bus I2C |
 | J4 | `CH2` | Carrier 2 cable: as J3, with VCC set by SW2 |
+
+J1 has the Qwiic plug, and its supply pin is 3.3 V, but SDA and SCL are the slot
+bus lines with no translation. 3V3, 5 V bus lines: do not plug a 3.3 V sensor
+into it on a 5 V bus.
 
 On J3 and J4, pin 1 (VCC) is the end of the header nearer the bus edge.
 The probes plug into each carrier's own SMA jack, not into the Slice;
