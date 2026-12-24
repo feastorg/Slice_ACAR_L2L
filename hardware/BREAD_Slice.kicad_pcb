@@ -1813,12 +1813,11 @@
 		(property "Reference" "D2"
 			(at -0.127 -1.905 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "094d0e43-8f51-44e8-8381-eeac330cb6ce")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -8462,14 +8461,13 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP2"
-			(at 0 -1.8 0)
+			(at 2.37 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "d937297a-6d75-4f04-964d-efa0dc3511bd")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -9073,14 +9071,13 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP1"
-			(at 0 -1.8 0)
+			(at 2.37 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "bdd79fc7-dfe2-4b38-8997-112766c5d223")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -9810,14 +9807,13 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP3"
-			(at 0 -1.8 0)
+			(at 2.37 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "0fff529d-1b43-4b77-a0cc-d4603f29cc31")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -10089,14 +10085,13 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP4"
-			(at 0 -1.8 0)
+			(at 2.37 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "f73db555-babd-4641-82b5-bec22acb1275")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -12965,7 +12960,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "4.7uH Isat>=1.4A"
+		(property "Value" "4.7uH Isat>=3A"
 			(at 0 -2.28 0)
 			(layer "B.Fab")
 			(uuid "aa0338ce-d759-4269-8041-aceab5fedd00")
@@ -13375,17 +13370,6 @@
 		(layer "Edge.Cuts")
 		(uuid "124eaacd-3b9a-47f2-82c5-14a6f261bfb2")
 	)
-	(gr_text "${SOURCE_STAMP}"
-		(at 159 42.5 0)
-		(layer "F.SilkS")
-		(uuid "029e4d9e-1790-5d50-a76c-68efdcb4c302")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "GND"
 		(at 127.51 123.69 315)
 		(layer "F.SilkS")
@@ -13528,7 +13512,6 @@
 			)
 		)
 	)
-
 	(gr_text "3V3 I2C"
 		(at 129.65 81.7 0)
 		(layer "F.SilkS")
@@ -13555,6 +13538,28 @@
 		(at 134.4 148.5 0)
 		(layer "F.SilkS")
 		(uuid "0c7c1976-eb84-4719-a87a-ef09636e74ca")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "VCC"
+		(at 139.6 100.4 0)
+		(layer "F.SilkS")
+		(uuid "4b5f77f0-bfbd-5a3f-acc9-2c091198192c")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "VCC"
+		(at 143.6 57.4 0)
+		(layer "F.SilkS")
+		(uuid "e91f49f5-a821-5f0c-bce3-4ff00ef9ef36")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -13595,6 +13600,17 @@
 			)
 		)
 	)
+	(gr_text "${SOURCE_STAMP}"
+		(at 159 42.5 0)
+		(layer "F.SilkS")
+		(uuid "029e4d9e-1790-5d50-a76c-68efdcb4c302")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_text "LED"
 		(locked yes)
 		(at 178.4 181.2 0)
@@ -13603,6 +13619,50 @@
 		(effects
 			(font
 				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "HEADER"
+		(at 160.88 110.8 50)
+		(layer "F.SilkS")
+		(uuid "203a0021-0096-59aa-bdc0-eeb339d70471")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "HEADER"
+		(at 164.88 67.8 50)
+		(layer "F.SilkS")
+		(uuid "11b9d59a-7f82-5011-988f-35915f8824a0")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "SMA"
+		(at 182.32 128.8 50)
+		(layer "F.SilkS")
+		(uuid "3ae68d82-e88a-5d73-90b1-f9663ddb4cf5")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "SMA"
+		(at 186.32 85.8 50)
+		(layer "F.SilkS")
+		(uuid "c22e4ddb-674c-5be7-8ed5-ac45fd4ea9c6")
+		(effects
+			(font
+				(size 1.2 1.2)
 				(thickness 0.15)
 			)
 		)
