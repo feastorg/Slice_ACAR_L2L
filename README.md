@@ -30,6 +30,12 @@ into it on a 5 V bus.
 On J3 and J4, pin 1 (VCC) is the end of the header nearer the bus edge. **Check
 pin 1 to VCC before power:** the plug has no key, and a cable turned round puts
 the supply on RX/SCL.
+
+**Stack bus dead after fitting a carrier? Check its cable first.** In `3V3 I2C` a cable
+turned round puts the carrier's supply pin on the slot's SCL, so no Slice in the stack
+may answer. In `5V UART`, once firmware holds TX HIGH, it makes the Nano's D7 (or D9)
+supply the carrier: 53 to 82 mA from a pin rated 40 mA.
+
 The probes plug into each carrier's own SMA jack, not into the Slice;
 see Mechanical.
 
@@ -61,6 +67,10 @@ OFF has no pull-up on this board; the carrier pulls it up itself. Drive it
 open-drain: output LOW turns the carrier and its EZO off, input (high
 impedance) turns them on. Do not drive it high: a 5 V high would reach a
 3.3 V carrier in direct mode.
+
+**Do not use bread-slice-core's `StatusLed` on this board.** It drives D5, which here
+is CH1_OFF: LOW at start switches channel 1's carrier and its EZO off, and the EZO is gone
+from the bus as if it were broken. The status LED is on D12 and stays dark.
 
 ## Status
 
@@ -260,7 +270,9 @@ the notches stay clear of the corner towers.
 
 Per the Atlas carrier datasheet (Atlas Scientific, Electrically Isolated
 EZO Carrier Board Gen 2, V 1.6, page 3), a carrier with an EZO draws 53 to 82 mA
-at 5 V and 84 to 97 mA at 3.3 V, depending on the circuit.
+at 5 V and 84 to 97 mA at 3.3 V, depending on the circuit. The highest figures, 82 and
+97 mA, are for conductivity with no probe: in water it takes more, and the datasheet
+does not say how much. Measure it on the first board.
 
 ## Provenance
 
