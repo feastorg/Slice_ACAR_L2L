@@ -24,8 +24,8 @@ block. A one-channel S version is Slice_ACAR_S2L. Both grew out of the
 | J4 | `CH2`, `VCC` at pin 1 | Carrier 2 cable: as J3, with VCC set by SW2 |
 
 J1 has the Qwiic plug, and its supply pin is 3.3 V, but SDA and SCL are the slot
-bus lines with no translation. 3V3, 5 V bus lines: do not plug a 3.3 V sensor
-into it on a 5 V bus.
+bus lines with no translation, at 5 V on every Loaf. **Do not plug a 3.3 V device
+into it:** its SDA and SCL would be at 5 V. SW1 and SW2 do not change that.
 
 On J3 and J4, pin 1 (VCC) is the end of the header nearer the bus edge. **Check
 pin 1 to VCC before power:** the plug has no key, and a cable turned round puts
@@ -118,13 +118,17 @@ a 3.3 V host's SDA and SCL up toward 5 V. A pull-up on the switch's control
 line selects the UART side if the switch is between positions, which keeps
 a carrier off the slot bus.
 
-**Use `3V3 I2C` only on a 3.3 V bus** (a Raspberry Pi wired straight to the
-Loaf). On a 5 V bus the bus would pull a 3.3 V carrier's lines up to 5 V: use
-`5V UART` there, and note that its firmware does not exist yet.
+**Do not use `3V3 I2C` on a Loaf.** The slot bus runs at 5 V behind a level shifter
+([SI1](https://github.com/feastorg/bread-infra/blob/main/spec/slice/slice-interface-1.md#logic-levels-and-pull-ups)),
+and would pull a 3.3 V carrier's lines up to 5 V. Direct mode is only for a 3.3 V bus, which
+no supported Loaf has. There it needs no Slice firmware: the host reads the EZO at
+its own I2C address.
 
-Direct mode needs no Slice firmware: the host reads the EZO at its own I2C
-address. Proxy mode needs Nano firmware that relays EZO traffic; it does
-not exist yet.
+**On a Loaf use `5V UART`.** Today it works over USB only: the [bench test sketch](#firmware)
+passes text between USB and one EZO at a time. The Nano firmware that would relay the EZO to the
+slot bus does not exist yet, so the Loaf's controller cannot read an EZO.
+**An EZO that was set to I2C must first go back to UART,** on the bench: send it `Baud,9600` over
+I2C, or switch it by hand as its datasheet shows. The sketch does not hear it before that.
 
 #### Changing a channel's mode
 
@@ -150,8 +154,7 @@ pH 99, conductivity 100 and RTD 102.
 Only a bench test sketch, a PlatformIO project in `firmware/`. It passes text between
 USB and one EZO at a time in `5V UART` mode, switches each carrier off and on, and reads
 the e-stop input, for the steps of [`docs/testing.md`](docs/testing.md). It has not run
-on hardware. Direct mode needs no firmware; proxy mode needs Nano firmware that relays EZO
-traffic to the slot bus, which does not exist yet.
+on hardware. For the bus, Nano firmware that relays EZO traffic is still missing.
 
 **D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: U5 keeps
 such a sketch from holding the other Slices at run, but this Slice would no longer see a stop.
