@@ -8,21 +8,37 @@ description: "First power-up and results."
 The board is not built, so nothing has been measured. Values marked "calculated" are mine. If a step
 fails, switch off, do what it says, and repeat it before you go on.
 
-- **You need** a Nano with a test sketch; a bench supply for 12 V with a current limit and an output
+- **You need** a Nano with the test sketch; a bench supply for 12 V with a current limit and an output
   switch; a meter; an oscilloscope; three plug wires for the bus socket J2; 1 kΩ on two clip leads, the
   **stop lead**;  a female-female jumper wire; and from step 11 on the two Atlas carriers, their standoffs
   and five-wire cables (README, "Mechanical"), two EZO circuits that are still in UART mode at 9600 as
   they are delivered, their SMA probes, and each probe's calibration solution in its own beaker.
-- **The test sketch** does not exist yet. It needs about forty lines: `Serial` at 115200; two
-  `SoftwareSerial` at 9600, channel 1 with receive on D8 and transmit on D7, channel 2 with receive on D10
-  and transmit on D9; the Nano's D2 to D6 as inputs with no pull-up; and D1 green through an ordinary
-  WS2812B library on **D12**. The words `1` and `2` choose the channel that listens and is written to. For
-  that channel `off` makes its OFF pin (D5 or D6) an output LOW, `on` makes it an input again, never an
-  output HIGH, and `loop` sets its transmit pin LOW, then HIGH, and prints its receive pin each time. `d2`
-  prints D2. Every other line goes to the EZO, and what the EZO sends is printed.
-- **Line ends:** a line ends with a carriage return only: `pio device monitor --eol CR`. The sketch keeps
-  its own words and does not pass them to the EZO; it passes no line feed. Do not use `StatusLed` of
-  bread-slice-core: it drives D5, which is OFF of channel 1. Load the sketch with the Nano on the desk.
+- **The test sketch** is in `firmware/`. Load it with the Nano on the desk, from the repo's root:
+  `pio run -d firmware -t upload`, then `pio device monitor -d firmware`, 115200 baud. Opening the monitor
+  usually resets the Nano, and a second later the sketch prints
+  `Slice_ACAR_L2L test sketch, CH1: 1, 2, off, on, d2, loop`. The monitor does not show what you type. A
+  line ends with Enter, whatever the monitor sends for it.
+  - `1` and `2` choose the channel, the only one that is heard and written to. After every reset it is 1.
+    The sketch answers `CH1` or `CH2`.
+  - `off` makes that channel's OFF pin (D5 or D6) an output LOW, which switches its carrier and EZO off.
+    `on` makes it an input again, and the carrier is on. Both are also on after every reset. The answer is
+    `CH1 off` or `CH1 on`.
+  - `d2` prints the e-stop input, `D2=0` or `D2=1`, where 0 is stop.
+  - `loop` sets the channel's transmit pin LOW, then HIGH, and prints its receive pin each time, such as
+    `CH1 D8=0 1` or `CH2 D10=0 1`.
+  - Every other line goes to the channel's EZO, and the sketch shows it as `CH1> C,0`. What that EZO sends
+    is printed. `not sent, type it again` means over 40 characters, or one that no command has, such as a
+    backspace.
+  - Type one line and wait for the answer. A character can get lost when both sides talk at once, above
+    all in pasted text or from a monitor that sends whole lines. **Before `Cal`, `Factory`, `I2C` or
+    `Baud` send `C,0` and wait for `*OK`:** then the EZO is silent. It keeps what a cut line did: `Cal,?`
+    cut to `Cal` calibrates a dissolved oxygen EZO. If the line behind the `>` is not what you typed, do
+    the whole calibration again. `C,1` starts the readings again. After `I2C` or `Baud` the sketch no
+    longer hears the EZO. Look at the `CH1>` or `CH2>` too: after every reset the channel is 1.
+  - D1 is blue for a second after a reset, then red while D2 is 0 and green while it is 1. **Without the
+    stop lead red and `D2=0` are right.** On the desk D2 and the receive pins are not connected, so any D2
+    is right.
+  - It has not run on a board.
 - **What can hurt.** This board has no dangerous voltage. The board can be destroyed: nothing protects U1
   against reversed polarity, and 12 V on a signal pin destroys the Nano. A carrier cable turned round puts
   the supply on a data pin. Plug wires into J2 only with everything off.
@@ -80,8 +96,10 @@ the plus, is the bus clock SCL: 12 V must not touch it. Use the output switch, n
 ## USB and 12 V together
 
 6. Put the Nano in, its USB socket over the word "USB". No Loaf, limit 0.3 A. USB in, 12 V off: +5V reads
-   4.3 to 4.9 V (calculated), and +12V about 4 V, or less with the supply connected. D1 is green.
-   - +5V outside 4 to 5.3 V: USB out, back to step 2. D1 dark: check D1, and that the sketch uses D12.
+   4.3 to 4.9 V (calculated), and +12V about 4 V, or less with the supply connected. D1 is blue for a
+   second, then red, as the stop line is open.
+   - +5V outside 4 to 5.3 V: USB out, back to step 2. D1 dark: check D1, and that the test sketch is
+     loaded.
 7. Oscilloscope on +5V, single shot, trigger at 5.3 V. Switch the 12 V on with USB in: the peak stays
    under 5.5 V, and +5V then reads 4.95 to 5.10 V. This once: normally the 12 V comes first. Switch the 12
    V off, wait 10 s, and repeat with the trigger halfway between the two readings of +5V: it must fire, or
@@ -92,25 +110,27 @@ the plus, is the bus clock SCL: 12 V must not touch it. Use the output switch, n
 
 From here on: 12 V on first, then USB.
 
-8. **The data paths.** `1`, `loop` prints 1 and 1, from the pull-up that `SoftwareSerial` puts on the
-   receive pin. The same with `2`. Switch off, join J3 pins 4 and 5 with the jumper wire, switch on: `1`,
-   `loop` prints 0 and 1; `2`, `loop` still 1 and 1. Switch off, move the wire to J4 pins 4 and 5: now
-   channel 2 prints 0 and 1, and channel 1 does not. If not: check U3, R1 and SW1, or U4, R2 and SW2. In
-   both cases switch off and take the wire off.
+8. **The data paths.** `1`, `loop` prints `CH1 D8=1 1`, from the pull-up that `SoftwareSerial` puts on the
+   receive pin. `2`, `loop` prints `CH2 D10=1 1`. Switch off, join J3 pins 4 and 5 with the jumper wire,
+   switch on: `1`, `loop` prints `CH1 D8=0 1`; `2`, `loop` still `CH2 D10=1 1`. Switch off, move the wire
+   to J4 pins 4 and 5: now channel 2 prints `CH2 D10=0 1`, and channel 1 `CH1 D8=1 1`. If not: check U3,
+   R1 and SW1, or U4, R2 and SW2. In both cases switch off and take the wire off.
 
 ## E-stop
 
 This Slice drives nothing on a stop: the EZOs go on measuring. It must read the line.
 
-9. Nothing in J2 pin 6 ("ESTOP"): `d2` prints 0, which is stop. Switch off, put the third plug wire in pin
-   6, clip the stop lead's 1 kΩ from it to the Nano's 5V pin, and check that it touches nothing else.
-   Never leave the 1 kΩ out. Switch on: the wire reads about 4.9 V, and `d2` prints 1.
+9. Nothing in J2 pin 6 ("ESTOP"): `d2` prints `D2=0`, which is stop, and D1 is red. Switch off, put the
+   third plug wire in pin 6, clip the stop lead's 1 kΩ from it to the Nano's 5V pin, and check that it
+   touches nothing else. Never leave the 1 kΩ out. Switch on: the wire reads about 4.9 V, `d2` prints
+   `D2=1`, and D1 is green.
     - Always 0: check R3, R7 and U5. Always 1: check R4 and U5. In both cases switch off and take the stop
       lead and its wire off before you go on.
 10. **On a Loaf** with its e-stop wired and no other Slice in it. Switch off and take the supply's wires
-    out of J2. Seat the Slice with the Loaf off. Loaf on, then USB. Stop released: `d2` prints 1.
-    Pressed: 0. Released: 1. USB out **first**, then the Loaf off, and the Slice out. Then back on the bench
-    supply: plug wires as under First power, polarity checked with the meter again, limit 0.3 A.
+    out of J2. Seat the Slice with the Loaf off. Loaf on, then USB. Stop released: `d2` prints `D2=1`, D1
+    green. Pressed: `D2=0`, red. Released: `D2=1`, green. USB out **first**, then the Loaf off, and the
+    Slice out. Then back on the bench supply: plug wires as under First power, polarity checked with the
+    meter again, limit 0.3 A.
     - Wrong only here: check the Slice's seat and the Loaf's e-stop.
 
 ## The carriers
@@ -134,33 +154,34 @@ This Slice drives nothing on a stop: the EZOs go on measuring. It must read the 
     from 15 mA each at 5 V). Pin 1 of both channels reads within 0.1 V of +5V.
     - Much more current: switch off, and check the cables again.
 14. **With the EZOs,** limit 0.3 A. Switch off, plug them in the way their own pin names say, no probes.
-    Switch on: their LEDs are green, blinking cyan at each reading. `1`, then `C,0`, then `i`: the EZO
-    answers `?i`, its type and a version, then `*OK`. `Status` ends in its own supply, about 3.9 V, which
-    the carrier makes. The same with `2`: the other type answers. The 12 V current is 45 to 90 mA higher
-    than without the carriers (calculated from 53 to 82 mA at 5 V for each).
-    - `*ER`: the monitor also sends a line feed. LED blue: it is in I2C mode. Change it back as its
-      datasheet says ("Change to UART mode"). No answer: the channel's switch, and TX and RX of its cable.
-      LED dark: `on`.
+    Switch on: their LEDs are green, blinking cyan at each reading. `1`, then `C,0`: the EZO answers
+    `*OK`, and its readings stop. Then `i`: it answers `?i`, its type and a version, then `*OK`. `Status`
+    ends in its own supply, about 3.9 V, which the carrier makes. The same with `2`: the other type
+    answers. The 12 V current is 45 to 90 mA higher than without the carriers (calculated from 53 to 82 mA
+    at 5 V for each).
+    - `*ER`: it did not understand the line behind the `>`: type it again. LED blue: it is in I2C mode.
+      Change it back as its datasheet says ("Change to UART mode"). No answer: the channel's switch, and
+      TX and RX of its cable. LED dark: `on`.
     - `off`: that LED goes dark, the other stays. `on`: `*RE`, and it answers again.
 15. **An hour in the case,** both EZOs in, `C,1` on both: the chosen channel prints a reading every second
     and never stops; change over now and then. Note +5V and the supply's current at the start and the end:
     +5V moves by less than 0.1 V, the current by less than 10 mA. Nothing is too hot to touch. If it
-    stops: note when, whether the Nano restarted, and feel U1.
+    stops: note when, whether the Nano restarted (the sketch's first line comes again), and feel U1.
 
 ## Probes
 
 16. Switch off, plug each probe into its own carrier's SMA jack, and stand each in its calibration
-    solution, in its own beaker. Switch on: both readings settle, near the solutions' values (an EZO
-    without calibration can be off; calibrate as its datasheet says). Note the supply's current again:
-    conductivity takes more in water than any figure I have.
+    solution, in its own beaker. Switch on: both readings settle (`1` and `2` change over), near the
+    solutions' values (an EZO without calibration can be off; calibrate as its datasheet says, with `C,0`
+    first). Note the supply's current again: conductivity takes more in water than any figure I have.
     - One does not move between two solutions: the probe, its plug, or the EZO's type. C10 or C13 under
       4.8 V: switch off, and check that switch's joints.
 
 **A board that passes this page is still not ready for** the `3V3 I2C` ends with a host: that needs a 3.3
-V bus and each EZO set to I2C with its own address (README, "Modes"). It has no firmware, so nothing on
-the bus can read the EZOs in `5V UART` either. J1, INT and SYNC have not been tested, and nobody has tried
-the closed case with mated probe plugs. Steps 11 and 12 show that nothing leaks at a few volts, not that
-the isolation holds a surge.
+V bus and each EZO set to I2C with its own address (README, "Modes"). The test sketch does not talk to the
+bus, so nothing there can read the EZOs in `5V UART` either. J1, INT and SYNC have not been tested, and
+nobody has tried the closed case with mated probe plugs. Steps 11 and 12 show that nothing leaks at a few
+volts, not that the isolation holds a surge.
 
 ## Results
 
