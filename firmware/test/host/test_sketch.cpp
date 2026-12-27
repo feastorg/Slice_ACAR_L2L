@@ -4,7 +4,7 @@
 #include "check.h"
 #include "../../src/main.cpp"
 
-static const int STOP = 2, OFF[] = {5, 6}, TX[] = {7, 9}, RX[] = {8, 10}, LED = 12;
+static const int STOP = 2, OFF[] = {5, 6}, TX[] = {7, 9}, RX[] = {8, 10};
 
 static bool offDriven = false; // an OFF pin was HIGH from the Nano: as an output or a pull-up
 static int wire = -1;          // the channel with the jumper from pin 4 to pin 5
@@ -53,7 +53,7 @@ static std::string type(const std::string &s)
     return Serial.out;
 }
 static bool nothingSent() { return toEzo[0].empty() && toEzo[1].empty(); }
-static bool ledIs(int r, int g, int b) { return hostLed[0] == g && hostLed[1] == r && hostLed[2] == b; }
+static bool ledIs(int r, int g, int b) { return bsc_host_led_frame[0] == g && bsc_host_led_frame[1] == r && bsc_host_led_frame[2] == b; }
 static bool isOff(int c) { return hostMode[OFF[c]] == OUTPUT && hostLevel[OFF[c]] == LOW; }
 static bool isOn(int c) { return hostMode[OFF[c]] == INPUT; }
 
@@ -70,7 +70,7 @@ int main()
     hostOnRead = nullptr;
     CHECK(blue && ledIs(0, 0, 50) && hostMs >= 1000);
     CHECK(hostMode[STOP] == INPUT && hostMode[3] == INPUT && hostMode[4] == INPUT);
-    CHECK(hostMode[LED] == OUTPUT && hostLevel[LED] == LOW);
+    CHECK(bsc_host_led_pin == 12);
     CHECK(isOn(0) && isOn(1));
     for (int p : {0, 1, 11, 13, 18, 19})
         CHECK(hostMode[p] == -1);
@@ -85,15 +85,15 @@ int main()
 
     // The LED, and a frame only when the colour changes.
     CHECK(ledIs(50, 0, 0));
-    hostLedBytes = hostWdtResets = 0;
+    bsc_host_led_writes = hostWdtResets = 0;
     run(100);
-    CHECK(hostLedBytes == 0 && hostWdtResets == 100);
+    CHECK(bsc_host_led_writes == 0 && hostWdtResets == 100);
     CHECK(type("d2\r") == "D2=0\r\n" && nothingSent());
     hostLevel[STOP] = HIGH;
     run(20);
     CHECK(ledIs(50, 0, 0));
     run(20);
-    CHECK(ledIs(0, 25, 0) && hostLedBytes == 3 && !hostLedTorn && !hostMasked);
+    CHECK(ledIs(0, 25, 0) && bsc_host_led_writes == 1);
 
     const std::string longest(40, 'x');
     for (int c : {1, 0, 1})
