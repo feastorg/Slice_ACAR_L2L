@@ -108,8 +108,8 @@ This Slice drives nothing on a stop: the EZOs go on measuring. It must read the 
     - Always 0: check R3, R7 and U5. Always 1: check R4 and U5. In both cases switch off and take the stop
       lead and its wire off before you go on.
 10. **On a Loaf** with its e-stop wired and no other Slice in it. Switch off and take the supply's wires
-    out of J2. Seat the Slice with the Loaf off. Loaf on, then USB. Stop released: `d2` prints 1. Pressed:
-    0. Released: 1. USB out **first**, then the Loaf off, and the Slice out. Then back on the bench
+    out of J2. Seat the Slice with the Loaf off. Loaf on, then USB. Stop released: `d2` prints 1.
+    Pressed: 0. Released: 1. USB out **first**, then the Loaf off, and the Slice out. Then back on the bench
     supply: plug wires as under First power, polarity checked with the meter again, limit 0.3 A.
     - Wrong only here: check the Slice's seat and the Loaf's e-stop.
 
